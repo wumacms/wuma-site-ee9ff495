@@ -29,7 +29,7 @@ jobs:
             
             mkdir -p "$(dirname "$TARGET_PATH")"
             echo "Downloading $SRC_URL to $TARGET_PATH..."
-            # 允许单个图片下载失败（如遇到 localhost 等本地路径），避免终止整个构建
+            # 允许单个外链图片下载失败，避免终止整个构建（本地素材已随发布直接提交到仓库）
             curl -fL "$SRC_URL" -o "$TARGET_PATH" || echo "::warning::Failed to download $SRC_URL"
           done
 
